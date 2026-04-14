@@ -1,0 +1,633 @@
+<html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pragods's Personal Website - 17-year-old coder, dancer, and gamer">
+    <title>Pragods | Coder • Dancer • Gamer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap');
+        
+        :root {
+            --primary: #00ff9d;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        .tailwind-ready {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .hero-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 100%);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -2px;
+            left: 0;
+            background-color: #00ff9d;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: #00ff9d;
+            bottom: -8px;
+            left: 0;
+            border-radius: 9999px;
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 25px 50px -12px rgb(0 255 157 / 0.3);
+        }
+        
+        .dance-floor {
+            animation: dance-pulse 2s infinite;
+        }
+        
+        @keyframes dance-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .video-container {
+            position: relative;
+            padding-top: 56.25%;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+        }
+        
+        .console {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            background: #000;
+            color: #00ff9d;
+            animation: blink 1s step-end infinite;
+        }
+    </style>
+</head>
+<body class="tailwind-ready bg-zinc-950 text-white">
+    <!-- NAVBAR -->
+    <nav class="bg-black/80 backdrop-blur-lg border-b border-white/10 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-x-3">
+                <div class="w-9 h-9 bg-[#00ff9d] text-black rounded-2xl flex items-center justify-center text-2xl font-bold hero-font">P</div>
+                <h1 class="text-3xl font-semibold hero-font tracking-tighter">Prayzowanaman</h1>
+            </div>
+            
+            <!-- Menu -->
+            <div class="hidden md:flex items-center gap-x-10 text-lg font-medium">
+                <a href="#home" class="nav-link text-white hover:text-[#00ff9d]">Home</a>
+                <a href="#about" class="nav-link text-white hover:text-[#00ff9d]">About</a>
+                <a href="#coding" class="nav-link text-white hover:text-[#00ff9d]">Coding</a>
+                <a href="#dancing" class="nav-link text-white hover:text-[#00ff9d]">Dancing</a>
+                <a href="#gaming" class="nav-link text-white hover:text-[#00ff9d]">Gaming</a>
+                <a href="#gallery" class="nav-link text-white hover:text-[#00ff9d]">Gallery</a>
+                <a href="#videos" class="nav-link text-white hover:text-[#00ff9d]">Videos</a>
+            </div>
+            
+            <!-- Mobile menu button -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-3xl">
+                <i class="fa-solid fa-bars" id="mobile-icon"></i>
+            </button>
+            
+            <!-- Social icons -->
+            <div class="flex items-center gap-x-4">
+                <a href="https://github.com/prayzomollel" target="_blank" class="hover:text-[#00ff9d] text-2xl" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://instagram.com/graphicsm4" target="_blank" class="hover:text-[#00ff9d] text-2xl" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@myagwambi" target="_blank" class="hover:text-[#00ff9d] text-2xl" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                
+                <a href="#contact" class="ml-4 px-6 py-2.5 bg-[#00ff9d] hover:bg-white text-black font-semibold rounded-3xl flex items-center gap-x-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Contact</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black border-t border-white/10 px-6 py-4">
+            <div class="flex flex-col gap-y-4 text-lg">
+                <a href="#home" onclick="toggleMobileMenu()" class="py-2">Home</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="py-2">About</a>
+                <a href="#coding" onclick="toggleMobileMenu()" class="py-2">Coding</a>
+                <a href="#dancing" onclick="toggleMobileMenu()" class="py-2">Dancing</a>
+                <a href="#gaming" onclick="toggleMobileMenu()" class="py-2">Gaming</a>
+                <a href="#gallery" onclick="toggleMobileMenu()" class="py-2">Gallery</a>
+                <a href="#videos" onclick="toggleMobileMenu()" class="py-2">Videos</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="py-2">Contact Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-bg min-h-screen flex items-center relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <!-- Left content -->
+            <div class="pt-20 md:pt-0">
+                <div class="inline-flex items-center gap-x-2 bg-white/10 text-[#00ff9d] text-sm font-medium px-4 py-2 rounded-3xl mb-6 backdrop-blur">
+                    <div class="w-2 h-2 bg-[#00ff9d] rounded-full animate-pulse"></div>
+                    17 • Arusha Tanzania
+                </div>
+                
+                <h1 class="text-7xl md:text-8xl font-bold hero-font tracking-tighter leading-none mb-4">
+                    HEY, I'M<br>Prayzo
+                
+                <p class="text-3xl text-[#00ff9d] mb-8">Coder • Dancer • Gamer</p>
+                
+                <p class="text-xl max-w-md text-zinc-400 mb-10">
+                    hey may name is praygod and i am  web developer
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="#about" 
+                       onclick="document.getElementById('about').scrollIntoView({ behavior: 'smooth' })"
+                       class="px-8 py-5 bg-[#00ff9d] hover:bg-white text-black font-semibold text-xl rounded-3xl flex items-center gap-x-3">
+                        <i class="fa-solid fa-user"></i>
+                        Meet Me
+                    </a>
+                    <a href="#gaming" 
+                       onclick="document.getElementById('gaming').scrollIntoView({ behavior: 'smooth' })"
+                       class="px-8 py-5 border-2 border-white/70 hover:border-[#00ff9d] text-white font-semibold text-xl rounded-3xl flex items-center gap-x-3">
+                        <i class="fa-solid fa-gamepad"></i>
+                        Play With Me
+                    </a>
+                    <a href="https://www.youtube.com/@Prayzowanaman/shorts" target="my youtube page" 
+                       class="px-8 py-5 border-2 border-white/70 hover:border-[#00ff9d] text-white font-semibold text-xl rounded-3xl flex items-center gap-x-3">
+                        <i class="fa-solid fa-video"></i>
+                        Watch Me Dance
+                    </a>
+                </div>
+                
+                <!-- Quick stats -->
+                <div class="mt-16 grid grid-cols-3 gap-8 text-center">
+                    <div>
+                        <div class="text-5xl font-bold text-[#00ff9d]">50+</div>
+                        <div class="text-sm uppercase tracking-widest text-zinc-500">Projects coded</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl font-bold text-[#00ff9d]">∞</div>
+                        <div class="text-sm uppercase tracking-widest text-zinc-500">Dance moves</div>
+                    </div>
+                    <div>
+                        <div class="text-5xl font-bold text-[#00ff9d]">1000+</div>
+                        <div class="text-sm uppercase tracking-widest text-zinc-500">Hours in-game</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right visual -->
+            <div class="relative flex justify-center">
+                <div class="relative w-96 h-96 md:w-[28rem] md:h-[28rem]">
+                    <!-- Glowing orb -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#00ff9d] to-purple-600 rounded-[4rem] blur-3xl opacity-30 dance-floor"></div>
+                    
+                    <!-- Profile image -->
+                    <img src="Captures/prayzo.jpeg" 
+                         alt="Praygod - content creator, coder, dancer & gamer"
+                         class="w-96 h-96 md:w-[28rem] md:h-[28rem] object-cover rounded-3xl shadow-2xl border-8 border-[#00ff9d]/30 relative z-10">
+                    
+                    <!-- Floating badges -->
+                    <div class="absolute -top-6 -right-6 bg-black text-[#00ff9d] text-sm font-bold px-5 py-2 rounded-3xl flex items-center gap-x-2 shadow-xl rotate-12">
+                        <i class="fa-solid fa-code"></i>
+                        CODER
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-black text-[#00ff9d] text-sm font-bold px-5 py-2 rounded-3xl flex items-center gap-x-2 shadow-xl -rotate-12">
+                        <i class="fa-solid fa-music"></i>
+                        DANCER
+                    </div>
+                    <div class="absolute top-1/3 -left-8 bg-black text-[#00ff9d] text-sm font-bold px-5 py-2 rounded-3xl flex items-center gap-x-2 shadow-xl">
+                        <i class="fa-solid fa-gamepad"></i>
+                        GAMER
+                    </div>
+                    
+                    <!-- Live status -->
+                    <div class="absolute bottom-8 right-8 bg-black/90 px-4 py-1.5 rounded-3xl flex items-center gap-x-2 text-sm backdrop-blur">
+                        <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                        Currently grinding a new React project
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll prompt -->
+        <div class="absolute bottom-10 left-1/2 flex flex-col items-center text-white/60 text-sm">
+            <i class="fa-solid fa-chevron-down animate-bounce text-3xl"></i>
+            Scroll to explore
+        </div>
+        
+        <!-- Background particles (CSS only) -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute top-1/4 left-10 w-2 h-2 bg-[#00ff9d] rounded-full animate-ping opacity-30"></div>
+            <div class="absolute top-1/3 right-1/4 w-3 h-3 bg-purple-400 rounded-full animate-ping delay-700 opacity-20"></div>
+            <div class="absolute bottom-1/3 left-1/3 w-2 h-2 bg-[#00ff9d] rounded-full animate-ping delay-1000 opacity-30"></div>
+        </div>
+    </section>
+
+    <!-- ABOUT ME -->
+    <section id="about" class="py-24 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-16 items-center">
+                <div class="md:w-1/2">
+                    <span class="px-4 py-2 bg-white/10 text-[#00ff9d] text-sm rounded-3xl font-medium">CHAPTER 01 • THE ORIGIN</span>
+                    <h2 class="text-6xl hero-font font-semibold mt-6 mb-8 leading-none">Hi, I'm Prayzowanaman.<br>17 years.</h2>
+                    <div class="prose prose-invert text-xl text-zinc-300 max-w-none">
+                        <p>I live in Arusha Tanzania. Coding isn't just a hobby — it's how I shape my future. 
+                        I taught myself HTML, CSS, JavaScript, Python, and React. Every line of code is a new adventure.</p>
+                        <p>When I'm not behind the keyboard, you'll find me dancing — Amapiano, afrobeats, freestyle. 
+                        Movement is my second language.</p>
+                        <p>And when I need to escape reality? I dive into video games. From building in Grand theft auto to ranking up in competitive shooters, 
+                        games taught me strategy, teamwork, and how to never give up.</p>
+                        <p>I'm 17, full of energy, and ready to build something legendary. Want to join me?</p>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 bg-black rounded-3xl p-8 border border-white/10">
+                    <h3 class="text-[#00ff9d] text-2xl mb-8 flex items-center gap-x-3"><i class="fa-solid fa-info-circle"></i> Quick Facts</h3>
+                    <div class="grid grid-cols-2 gap-y-8">
+                        <div class="flex items-center gap-x-4">
+                            <i class="fa-solid fa-cake-candles text-4xl text-[#00ff9d]"></i>
+                            <div>
+                                <div class="font-semibold">Age</div>
+                                <div class="text-4xl font-bold text-white">17</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-x-4">
+                            <i class="fa-solid fa-location-dot text-4xl text-[#00ff9d]"></i>
+                            <div>
+                                <div class="font-semibold">Location</div>
+                                <div class="text-4xl font-bold text-white">Arusha Tanzania</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-x-4">
+                            <i class="fa-solid fa-laptop-code text-4xl text-[#00ff9d]"></i>
+                            <div>
+                                <div class="font-semibold">Languages</div>
+                                <div class="text-4xl font-bold text-white">English, Swahili,german</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-x-4">
+                            <i class="fa-solid fa-heart text-4xl text-[#00ff9d]"></i>
+                            <div>
+                                <div class="font-semibold">Favorites</div>
+                                <div class="text-4xl font-bold text-white">Coding • Dancing • editing</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CODING SECTION -->
+    <section id="coding" class="py-24 bg-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-[#00ff9d] text-sm tracking-[3px] uppercase font-bold">CHAPTER 02 • CODE MODE ACTIVATED</span>
+                <h2 class="text-6xl hero-font mt-4">I turn ideas into reality with code</h2>
+                <p class="text-xl text-zinc-400 mt-4 max-w-xl mx-auto">From simple websites to full-stack apps — this is where I feel most alive.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Project card 1 -->
+                <div class="card-hover bg-zinc-900 rounded-3xl p-8 border border-white/10">
+                    <div class="h-2 w-12 bg-[#00ff9d] rounded mb-6"></div>
+                    <h3 class="text-3xl font-semibold mb-3">This Website</h3>
+                    <p class="text-zinc-400">Built live just for you! Single-file HTML + Tailwind. Fully responsive and interactive.</p>
+                    <div class="mt-8 flex items-center text-xs uppercase font-mono text-[#00ff9d]">
+                        <span class="bg-black px-3 py-1 rounded">HTML</span>
+                        <span class="ml-2 bg-black px-3 py-1 rounded">Tailwind</span>
+                        <span class="ml-2 bg-black px-3 py-1 rounded">JavaScript</span>
+                    </div>
+                </div>
+                
+                <!-- Project card 2 -->
+                <div class="card-hover bg-zinc-900 rounded-3xl p-8 border border-white/10">
+                    <div class="h-2 w-12 bg-[#00ff9d] rounded mb-6"></div>
+                    <h3 class="text-3xl font-semibold mb-3">DanceBeat App</h3>
+                    <p class="text-zinc-400">A web app that syncs your Spotify playlist with dance move suggestions. Built with React + Spotify API.</p>
+                    <div class="mt-8 text-[#00ff9d] text-sm flex items-center"><i class="fa-solid fa-link mr-2"></i>https://www.youtube.com/@Prayzowanaman/shorts</div>
+                </div>
+                
+                <!-- Project card 3 -->
+                <div class="card-hover bg-zinc-900 rounded-3xl p-8 border border-white/10">
+                    <div class="h-2 w-12 bg-[#00ff9d] rounded mb-6"></div>
+                    <h3 class="text-3xl font-semibold mb-3">Game Launcher</h3>
+                    <p class="text-zinc-400">Personal dashboard that launches my favorite games with one click + custom themes.</p>
+                    <div class="mt-8 text-[#00ff9d] text-sm flex items-center"><i class="fa-solid fa-link mr-2"></i> Live demo coming soon</div>
+                </div>
+            </div>
+            
+            <!-- Live code console -->
+            <div class="mt-20 bg-black border border-[#00ff9d]/30 rounded-3xl p-6 font-mono text-sm">
+                <div class="flex items-center gap-x-2 mb-4 text-[#00ff9d]">
+                    <i class="fa-solid fa-terminal"></i>
+                    <span class="uppercase text-xs tracking-widest">Live from my VS Code</span>
+                </div>
+                <pre class="console text-[#00ff9d] overflow-x-auto p-4 rounded-2xl text-xs leading-relaxed">function greetPrager() {<br>  console.log("Hi, I'm Prayzowanaman! Let's build something awesome today!");<br>  return "Coding + Dancing + Gaming = 🔥";<br>}<br><br>greetPrager();</pre>
+                <p class="text-right text-[#00ff9d] text-xs mt-2">— Prayzo's terminal • 2026</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DANCING SECTION -->
+    <section id="dancing" class="py-24 bg-gradient-to-br from-purple-950 to-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-[#00ff9d] text-sm tracking-[3px] uppercase font-bold">CHAPTER 03 • MOVE YOUR BODY</span>
+                    <h2 class="text-6xl hero-font mt-4">Dancing is my superpower</h2>
+                    <p class="text-2xl mt-8 text-zinc-300">I don't just dance — I tell stories with my body.AMAPIANO, afrobeats, contemporary, you name it.</p>
+                    <ul class="mt-10 space-y-6 text-lg">
+                        <li class="flex items-start gap-x-4"><span class="text-4xl text-[#00ff9d]">01</span> Freestyle battles in the streets</li>
+                        <li class="flex items-start gap-x-4"><span class="text-4xl text-[#00ff9d]">02</span> Choreographing routines for friends</li>
+                        <li class="flex items-start gap-x-4"><span class="text-4xl text-[#00ff9d]">03</span> Practicing 4 hours a day</li>
+                    </ul>
+                    <div class="mt-12 flex gap-x-8 items-center">
+                        <button onclick="triggerDanceAnimation()" 
+                                class="px-8 py-4 bg-white text-black rounded-3xl font-semibold flex items-center gap-x-3 text-lg">
+                            <i class="fa-solid fa-play"></i>
+                            SEE ME DANCE (animation)
+                        </button>
+                        <p class="text-zinc-400">Pro tip: Turn your volume up and watch the floor light up!</p>
+                    </div>
+                </div>
+                
+                <!-- Dance visual -->
+                <div id="dance-visual" class="bg-black rounded-3xl aspect-video flex items-center justify-center text-8xl relative overflow-hidden">
+                    <div class="text-center z-10">
+                        <i id="dance-icon" class="fa-solid fa-person-dancing text-[#00ff9d] text-9xl dance-floor"></i>
+                        <p class="mt-6 text-3xl font-semibold">DROP THE BEAT</p>
+                    </div>
+                    <!-- Animated floor -->
+                    <div class="absolute inset-0 bg-[radial-gradient(#00ff9d_1px,transparent_1px)] bg-[length:40px_40px] opacity-10 animate-[dance-floor_3s_linear_infinite]"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GAMING SECTION -->
+    <section id="gaming" class="py-24 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-[#00ff9d] text-sm tracking-[3px] uppercase font-bold">CHAPTER 04 • LEVEL UP</span>
+                <h2 class="text-6xl hero-font mt-4">I live in the game world</h2>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-black rounded-3xl p-6 text-center card-hover">
+                    <i class="fa-solid fa-gamepad text-6xl text-[#00ff9d] mb-4"></i>
+                    <h4 class="font-semibold text-2xl">GRAND THEFT auto</h4>
+                    <p class="text-zinc-400 text-sm">Grand Theft Auto (GTA) is a critically acclaimed, open-world action-adventure series developed by Rockstar North.</p>
+                </div>
+                <div class="bg-black rounded-3xl p-6 text-center card-hover">
+                    <i class="fa-solid fa-gamepad text-6xl text-[#00ff9d] mb-4"></i>
+                    <h4 class="font-semibold text-2xl">PUBG</h4>
+                    <p class="text-zinc-400 text-sm">PUBG (PlayerUnknown's Battlegrounds) is a competitive battle royale where up to 100 players parachute onto an island to scavenge for weapons and equipment.</p>
+                </div>
+                <div class="bg-black rounded-3xl p-6 text-center card-hover">
+                    <i class="fa-solid fa-gamepad text-6xl text-[#00ff9d] mb-4"></i>
+                    <h4 class="font-semibold text-2xl">CALL OF DUTY</h4>
+                    <p class="text-zinc-400 text-sm">WAR games</p>
+                </div>
+                <div class="bg-black rounded-3xl p-6 text-center card-hover">
+                    <i class="fa-solid fa-gamepad text-6xl text-[#00ff9d] mb-4"></i>
+                    <h4 class="font-semibold text-2xl">Roblox</h4>
+                    <p class="text-zinc-400 text-sm">Developing my own experiences</p>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <p class="text-zinc-400">Favorite quote: "GGs only. See you in the next lobby."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="py-24 bg-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-6xl hero-font text-center mb-12">Moments from my world</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <img src="Captures/ikwawi.jpeg" alt="Prager portrait" class="rounded-3xl aspect-square object-cover hover:scale-105 cursor-pointer">
+                <img src="Snapchat/po.jpg" alt="Coding late night" class="rounded-3xl aspect-square object-cover hover:scale-105 cursor-pointer">
+                <img src="Snapchat/ww.jpg" alt="Dancing energy" class="rounded-3xl aspect-square object-cover hover:scale-105 cursor-pointer">
+                <img src="Camera/pp.jpg" alt="Gamer setup" class="rounded-3xl aspect-square object-cover hover:scale-105 cursor-pointer">
+                <img src="Camera/20260225_151543.jpg" alt="Street dance" class="rounded-3xl aspect-square object-cover hover:scale-105 cursor-pointer">
+                <img src="Camera/sample.jpg" alt="Keyboard warrior" class="rounded-3xl aspect-square object-cover hover:scale-105 cursor-pointer">
+                <img src="Snapchat/Snapchat-1469754154.jpg" alt="Victory screen" class="rounded-3xl aspect-square object-cover hover:scale-105 cursor-pointer">
+                <img src="Captures/pic.jpeg" alt="Prager in action" class="rounded-3xl aspect-square object-cover hover:scale-105 cursor-pointer">
+            </div>
+            
+         
+        </div>
+    </section>
+
+    <!-- VIDEOS -->
+    <section id="videos" class="py-24 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-6xl hero-font text-center mb-12">Watch me in action</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Video 1: Coding -->
+                <div>
+                    <div class="video-container">
+                        <iframe src="Camera/2026-02-14-135902719.mp4" title="Coding session" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <p class="mt-4 text-center text-zinc-400">1-hour coding timelapse • Building this exact website</p>
+                </div>
+                
+                <!-- Video 2: Dance -->
+                <div>
+                    <div class="video-container">
+                        <iframe src="Camera/LAU.mp4" title="Dance performance" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <p class="mt-4 text-center text-zinc-400">My latest afrobeats freestyle 🔥</p>
+                </div>
+                
+                <!-- Video 3: Gaming -->
+                <div>
+                    <div class="video-container">
+                        <iframe src="Camera/ZEP.mp4" title="Gaming highlight" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <p class="mt-4 text-center text-zinc-400">Epic 1v5 clutch in Valorant</p>
+                </div>
+            </div>
+            
+            
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-24 bg-black">
+        <div class="max-w-2xl mx-auto px-6 text-center">
+            <h2 class="text-6xl hero-font mb-6">Let's connect</h2>
+            <p class="text-2xl text-zinc-400 mb-10">Whether you want to collab on a project, battle in a game, or just vibe — I'm one message away.</p>
+            
+            <form onsubmit="handleSubmit(event)" class="space-y-6">
+                <input type="text" id="name" placeholder="Your name" 
+                       class="w-full bg-zinc-900 border border-white/10 focus:border-[#00ff9d] rounded-3xl px-8 py-6 text-lg outline-none">
+                <input type="email" id="email" placeholder="Your email" 
+                       class="w-full bg-zinc-900 border border-white/10 focus:border-[#00ff9d] rounded-3xl px-8 py-6 text-lg outline-none">
+                <textarea id="message" rows="5" placeholder="Tell me anything..." 
+                          class="w-full bg-zinc-900 border border-white/10 focus:border-[#00ff9d] rounded-3xl px-8 py-6 text-lg outline-none resize-none"></textarea>
+                
+                <button type="submit"
+                        class="w-full py-7 bg-[#00ff9d] text-black text-2xl font-semibold rounded-3xl hover:scale-105 flex items-center justify-center gap-x-4">
+                    SEND MESSAGE 
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+            
+            <div class="flex justify-center gap-x-8 text-4xl mt-12 text-zinc-400">
+                <a href="https://github.com/prayzomollel" target="_blank"><i class="fa-brands fa-github hover:text-[#00ff9d]"></i></a>
+                <a href="https://instagram.com/graphicsm4" target="_blank"><i class="fa-brands fa-instagram hover:text-[#00ff9d]"></i></a>
+                <a href="https://www.tiktok.com/@myagwambi" target="_blank"><i class="fa-brands fa-tiktok hover:text-[#00ff9d]"></i></a>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-6 text-center text-zinc-500 text-sm">
+            <p>Made with ❤️, code, beats, and caffeine by Prayzowanaman • 2026</p>
+            
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind CDN initialization
+        function initializeTailwind() {
+            return {
+                config(userConfig = {}) {
+                    return {
+                        content: [],
+                        theme: {
+                            extend: {
+                                colors: {
+                                    primary: '#00ff9d'
+                                }
+                            }
+                        },
+                        plugins: [],
+                        ...userConfig,
+                    }
+                },
+                theme(userTheme = {}) {
+                    return {
+                        ...this.defaultTheme(),
+                        ...userTheme,
+                    }
+                },
+                defaultTheme() {
+                    return {
+                        extend: {},
+                    }
+                },
+            }
+        }
+        
+        // Initialize Tailwind
+        document.addEventListener('DOMContentLoaded', () => {
+            const config = initializeTailwind().config()
+            document.documentElement.setAttribute('data-tailwind-config', JSON.stringify(config))
+            return config
+        })
+        
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu')
+            const icon = document.getElementById('mobile-icon')
+            menu.classList.toggle('hidden')
+            if (menu.classList.contains('hidden')) {
+                icon.classList.replace('fa-xmark', 'fa-bars')
+            } else {
+                icon.classList.replace('fa-bars', 'fa-xmark')
+            }
+        }
+        
+        // Fake dance animation trigger
+        function triggerDanceAnimation() {
+            const visual = document.getElementById('dance-visual')
+            const icon = document.getElementById('dance-icon')
+            
+            visual.style.background = 'linear-gradient(45deg, #00ff9d, #ff00ff, #00ffff)'
+            icon.classList.add('fa-spin')
+            
+            setTimeout(() => {
+                visual.style.background = ''
+                icon.classList.remove('fa-spin')
+                alert("BOOM! 🔥 You just felt the beat. Now imagine me actually dancing in real life!")
+            }, 1800)
+        }
+        
+        // Contact form handler (demo)
+        function handleSubmit(e) {
+            e.preventDefault()
+            const name = document.getElementById('name').value || "friend"
+            alert(`Thank you, ${name}! 🎉\n\nYour message has been sent to Prager.\n\n(Just a demo — in a real site this would email me)`)
+            e.target.reset()
+        }
+        
+        // Console easter egg
+        console.log('%c👾 Welcome to Prager\'s world! 👾\n\nCoder + Dancer + Gamer = unstoppable.', 'color:#00ff9d; font-size:18px; font-family:monospace')
+        
+        // Keyboard shortcut: press "P" for Prager surprise
+        document.addEventListener('keydown', function(e) {
+            if (e.key.toLowerCase() === 'p') {
+                console.log('%cYou found the secret Prager easter egg! Keep grinding.', 'color:#00ff9d; font-weight:bold')
+                const hero = document.querySelector('.hero-bg')
+                if (hero) hero.style.transform = 'scale(1.03)'
+                setTimeout(() => {
+                    if (hero) hero.style.transform = ''
+                }, 300)
+            }
+        })
+        
+        console.log('✅ Full personal website loaded successfully. Ready to customize in Visual Studio Code!')
+    </script>
+    for more info plz friend
+    Email:prayzomollel@mail.com
+    contact: +255 656715301
+</body>
+</html>
